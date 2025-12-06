@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Ultimate 2025 Wrapped</title>
+    <link rel="icon" href="https://cdn-icons-png.flaticon.com/512/1817/1817316.png" type="image/png">
+    
+    <style>
+        :root {
+            --bg: #000000;
+            --surface: #121212;
+            --surface-hover: #1a1a1a;
+            --primary: #1ed760;
+            --danger: #e91429;
+            --info: #2e77d0; /* Azul para datos técnicos */
+            --text-main: #ffffff;
+            --text-muted: #a7a7a7;
+            --font-stack: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text-main);
+            font-family: var(--font-stack);
+            line-height: 1.5;
+            padding: 2rem;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        /* Header */
+        header { text-align: center; margin-bottom: 3rem; max-width: 700px; }
+        h1 {
+            font-size: 3.5rem; font-weight: 800; letter-spacing: -0.04em; margin-bottom: 0.5rem;
+            background: linear-gradient(to right, #1ed760, #ffffff);
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+        }
+        .subtitle { color: var(--text-muted); font-size: 1.1rem; }
+
+        /* Upload Zone */
+        .upload-zone {
+            background: var(--surface); border: 1px dashed #333; border-radius: 16px;
+            padding: 3rem; text-align: center; cursor: pointer; transition: all 0.2s ease;
+            width: 100%; max-width: 600px; margin-bottom: 3rem;
+        }
+        .upload-zone:hover { border-color: var(--primary); background: var(--surface-hover); }
+        .upload-btn {
+            background: var(--text-main); color: black; padding: 12px 24px;
+            border-radius: 99px; font-weight: 700; border: none; cursor: pointer;
+            font-size: 0.9rem; margin-top: 1rem; display: inline-block;
+        }
+        input[type="file"] { display: none; }
+
+        /* Grid System */
+        #dashboard {
+            display: none; width: 100%; max-width: 1200px;
+            grid-template-columns: repeat(4, 1fr); gap: 16px; padding-bottom: 4rem;
+        }
+
+        /* Section Dividers */
+        .section-title {
+            grid-column: span 4; font-size: 1.5rem; font-weight: 700;
+            margin-top: 3rem; margin-bottom: 1rem; color: var(--text-main); border-bottom: 1px solid #333; padding-bottom: 10px;
+        }
+
+        /* Cards */
+        .card {
+            background: var(--surface); border-radius: 16px; padding: 1.5rem;
+            display: flex; flex-direction: column; transition: transform 0.2s;
+        }
+        .card:hover { background: var(--surface-hover); }
+        .card-header { 
+            font-size: 0.85rem; color: var(--text-muted); text-transform: uppercase; 
+            letter-spacing: 0.05em; margin-bottom: 1rem; font-weight: 700;
+        }
+
+        /* Grid Spans */
+        .col-span-2 { grid-column: span 2; }
+        .col-span-4 { grid-column: span 4; }
+        .row-span-2 { grid-row: span 2; }
+
+        /* Typography */
+        .big-number { font-size: 2.5rem; font-weight: 800; letter-spacing: -0.03em; line-height: 1; margin-bottom: 5px; }
+        .stat-label { color: var(--text-muted); font-size: 0.9rem; }
+        
+        /* Bar Charts for habits */
+        .bar-container { width: 100%; background: #333; height: 10px; border-radius: 5px; margin-top: 10px; overflow: hidden;}
+        .bar-fill { height: 100%; background: var(--primary); transition: width 1s ease-in-out;}
+
+        /* List Styling (Clean & Spaced) */
+        ol.ranking { list-style: none; counter-reset: item; }
+        ol.ranking li {
+            counter-increment: item; display: flex; align-items: center; justify-content: space-between;
+            padding: 10px 0; border-bottom: 1px solid #222;
+        }
+        ol.ranking li:last-child { border-bottom: none; }
+        ol.ranking li::before {
+            content: counter(item); color: var(--primary); font-weight: bold; width: 24px; flex-shrink: 0;
+        }
+
+        /* Column helpers for lists */
+        .list-content { flex: 1; display: flex; flex-direction: column; overflow: hidden; margin-right: 15px; }
+        .list-main { font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .list-sub { font-size: 0.8rem; color: var(--text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .list-value { font-size: 0.85rem; color: var(--text-muted); text-align: right; white-space: nowrap; }
+
+        /* Timeline Items */
+        .timeline-item { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; border-bottom: 1px solid #222; padding-bottom: 8px; }
+        .year-badge { background: #333; color: #fff; padding: 2px 8px; border-radius: 4px; font-size: 0.8rem; font-weight: bold; margin-right: 10px; }
+
+        /* Responsive */
+        @media (max-width: 900px) {
+            #dashboard { grid-template-columns: repeat(2, 1fr); }
+            .col-span-2, .col-span-4 { grid-column: span 2; }
+            h1 { font-size: 2.5rem; }
+        }
+        @media (max-width: 600px) {
+            #dashboard { display: flex; flex-direction: column; }
+            .section-title { font-size: 1.2rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>2025 Wrapped Ultimate</h1>
+        <p class="subtitle">Tus estadísticas clásicas + Análisis profundo de hábitos.</p>
+    </header>
+
+    <label class="upload-zone" id="drop-zone">
+        <div style="font-size: 2rem; margin-bottom: 10px;">📂</div>
+        <div>Arrastra TODOS tus archivos JSON aquí<br>(Incluye años anteriores para ver evolución)</div>
+        <div class="upload-btn">Seleccionar Archivos</div>
+        <input id="file-upload" type="file" multiple accept=".json">
+        <div id="loading-msg" style="margin-top: 15px; color: var(--primary); font-size: 0.9rem;"></div>
+    </label>
+
+    <div id="dashboard">
+        
+        <h2 class="section-title">📊 Resumen 2025</h2>
+
+        <div class="card">
+            <div class="card-header">Tiempo Total</div>
+            <div class="big-number" id="total-minutes">0</div>
+            <div class="stat-label">Minutos escuchados</div>
+        </div>
+
+        <div class="card">
+            <div class="card-header">Canciones</div>
+            <div class="big-number" id="total-songs">0</div>
+            <div class="stat-label">Pistas únicas</div>
+        </div>
+
+        <div class="card">
+            <div class="card-header">Hora Pico</div>
+            <div class="big-number" id="peak-hour">--</div>
+            <div class="stat-label" id="peak-hour-label">Momento más activo</div>
+        </div>
+
+        <div class="card">
+            <div class="card-header">Exploración</div>
+            <div class="big-number" id="unique-artists">0</div>
+            <div class="stat-label">Artistas descubiertos</div>
+        </div>
+
+        <h2 class="section-title">🏆 Tus Favoritos</h2>
+
+        <div class="card col-span-2 row-span-2">
+            <div class="card-header">🎤 Top Artistas</div>
+            <ol class="ranking" id="top-artists"></ol>
+        </div>
+
+        <div class="card col-span-2 row-span-2">
+            <div class="card-header">🎵 Top Canciones</div>
+            <ol class="ranking" id="top-songs"></ol>
+        </div>
+
+        <div class="card col-span-2">
+            <div class="card-header">💿 Top Álbumes</div>
+            <ol class="ranking" id="top-albums"></ol>
+        </div>
+
+        <div class="card col-span-2">
+            <div class="card-header">🎙️ Top Podcasts</div>
+            <ol class="ranking" id="top-podcasts"></ol>
+        </div>
+
+        <h2 class="section-title">🧠 Deep Dive & Hábitos</h2>
+
+        <div class="card">
+            <div class="card-header">🔀 Modo Aleatorio</div>
+            <div class="big-number" id="shuffle-rate">0%</div>
+            <div class="stat-label">Escuchas en Shuffle</div>
+            <div class="bar-container"><div id="shuffle-bar" class="bar-fill" style="width:0%"></div></div>
+        </div>
+
+        <div class="card">
+            <div class="card-header">🤝 Compromiso</div>
+            <div class="big-number" id="completion-rate">0%</div>
+            <div class="stat-label">Canciones terminadas</div>
+            <div class="bar-container"><div id="completion-bar" class="bar-fill" style="width:0%"></div></div>
+        </div>
+
+        <div class="card">
+            <div class="card-header">🗓️ Vibe Semanal</div>
+            <div class="big-number" id="weekend-vibe">--</div>
+            <div class="stat-label" id="weekend-label">Fin de semana vs. Semana</div>
+        </div>
+
+        <div class="card">
+            <div class="card-header">✈️ Modo Offline</div>
+            <div class="big-number" id="offline-rate">0%</div>
+            <div class="stat-label">Escuchas sin internet</div>
+        </div>
+        <div class="card col-span-2">
+            <div class="card-header" style="color: var(--danger)">⏭️ Top Skips (Más saltadas)</div>
+            <ol class="ranking" id="top-skips"></ol>
+        </div>
+
+        <div class="card col-span-2">
+            <div class="card-header">👻 Canciones "Ghosteadas" (Abandonadas vs 2024)</div>
+            <ol class="ranking" id="ghosted-songs"></ol>
+        </div>
+
+        <div class="card col-span-2">
+            <div class="card-header">📅 Evolución: Tu Artista #1 por año</div>
+            <div id="artist-evolution" style="margin-top: 10px;"></div>
+        </div>
+
+        <div class="card">
+            <div class="card-header">🗓️ Fechas Top 2025</div>
+            <ol class="ranking" id="top-dates"></ol>
+        </div>
+
+        <div class="card">
+            <div class="card-header">🌍 Pasaporte (Países)</div>
+            <ol class="ranking" id="country-list"></ol>
+        </div>
+
+    </div>
+
+    <script>
+        const fileInput = document.getElementById('file-upload');
+        const dropZone = document.getElementById('drop-zone');
+        const loadingMsg = document.getElementById('loading-msg');
+
+        fileInput.addEventListener('change', handleFiles);
+        
+        dropZone.addEventListener('dragover', (e) => { e.preventDefault(); dropZone.style.borderColor = '#1ed760'; });
+        dropZone.addEventListener('dragleave', (e) => { e.preventDefault(); dropZone.style.borderColor = '#333'; });
+        dropZone.addEventListener('drop', (e) => {
+            e.preventDefault();
+            if(e.dataTransfer.files.length) handleFiles({ target: { files: e.dataTransfer.files } });
+        });
+
+        function handleFiles(event) {
+            const files = Array.from(event.target.files);
+            if (!files.length) return;
+            loadingMsg.textContent = `Analizando ${files.length} archivos...`;
+            
+            Promise.all(files.map(file => file.text().then(JSON.parse).catch(e => [])))
+                .then(results => {
+                    const data = results.flat();
+                    processData(data);
+                    dropZone.style.display = 'none';
+                    document.getElementById('dashboard').style.display = 'grid';
+                });
+        }
+
+        function processData(data) {
+            // Estructuras para 2025
+            const s25 = {
+                artists: {}, tracks: {}, albums: {}, podcasts: {}, 
+                skips: {}, dates: {}, countries: {}, hours: new Array(24).fill(0),
+                // Contadores para nuevos hábitos
+                totalItems: 0,
+                shuffleCount: 0,
+                completedCount: 0,
+                offlineCount: 0,
+                weekendMs: 0,
+                weekdayMs: 0
+            };
+            
+            // Estructuras Históricas
+            const history = {}; 
+            const tracks2024 = {}; 
+
+            let totalMs2025 = 0;
+
+            data.forEach(item => {
+                if (!item.ts) return;
+                const date = new Date(item.ts);
+                const year = date.getFullYear();
+                const dateString = item.ts.split('T')[0];
+
+                // Historial general
+                if (!history[year]) history[year] = { artists: {}, tracks: {} };
+
+                if (item.master_metadata_album_artist_name) {
+                    const artist = item.master_metadata_album_artist_name;
+                    const track = item.master_metadata_track_name;
+                    const trackKey = `${track} - ${artist}`;
+                    history[year].artists[artist] = (history[year].artists[artist] || 0) + item.ms_played;
+                    
+                    if (year === 2024 && item.ms_played > 30000) {
+                        tracks2024[trackKey] = (tracks2024[trackKey] || 0) + 1;
+                    }
+                }
+
+                // --- LÓGICA 2025 ---
+                if (year === 2025) {
+                    s25.totalItems++;
+
+                    // 1. Nuevos Hábitos (Independiente de la duración mínima a veces)
+                    if (item.shuffle === true) s25.shuffleCount++;
+                    if (item.reason_end === "trackdone") s25.completedCount++;
+                    if (item.offline === true) s25.offlineCount++;
+
+                    // Weekday vs Weekend
+                    const day = date.getDay(); // 0 is Sunday, 6 is Saturday
+                    if (day === 0 || day === 6) {
+                        s25.weekendMs += item.ms_played;
+                    } else {
+                        s25.weekdayMs += item.ms_played;
+                    }
+
+                    // Skips (Con nombre de canción)
+                    if (item.skipped === true && item.master_metadata_track_name) {
+                        const k = `${item.master_metadata_track_name} - ${item.master_metadata_album_artist_name}`;
+                        if (!s25.skips[k]) s25.skips[k] = { name: item.master_metadata_track_name, artist: item.master_metadata_album_artist_name, count: 0 };
+                        s25.skips[k].count++;
+                    }
+
+                    // Filtro de calidad para Tops (>30s)
+                    if (!item.ms_played || item.ms_played < 30000) return;
+
+                    totalMs2025 += item.ms_played;
+                    s25.hours[date.getHours()]++;
+                    s25.dates[dateString] = (s25.dates[dateString] || 0) + item.ms_played;
+                    if(item.conn_country) s25.countries[item.conn_country] = (s25.countries[item.conn_country] || 0) + 1;
+
+                    if (item.episode_show_name) {
+                        const pod = item.episode_show_name;
+                        s25.podcasts[pod] = (s25.podcasts[pod] || 0) + item.ms_played;
+                    } else if (item.master_metadata_album_artist_name) {
+                        const artist = item.master_metadata_album_artist_name;
+                        const track = item.master_metadata_track_name;
+                        const album = item.master_metadata_album_album_name;
+                        const trackKey = `${track} - ${artist}`;
+                        const albumKey = `${album} - ${artist}`;
+
+                        s25.artists[artist] = (s25.artists[artist] || 0) + item.ms_played;
+                        if (!s25.tracks[trackKey]) s25.tracks[trackKey] = { name: track, artist: artist, count: 0 };
+                        s25.tracks[trackKey].count++;
+                        if (!s25.albums[albumKey]) s25.albums[albumKey] = { name: album, artist: artist, count: 0 };
+                        s25.albums[albumKey].count++;
+                    }
+                }
+            });
+
+            renderDashboard(s25, history, tracks2024, totalMs2025);
+        }
+
+        function renderDashboard(s25, history, tracks2024, totalMs) {
+            // Resumen
+            const minutes = Math.floor(totalMs / 60000);
+            animateValue("total-minutes", 0, minutes, 1000);
+            animateValue("total-songs", 0, Object.keys(s25.tracks).length, 1000);
+            animateValue("unique-artists", 0, Object.keys(s25.artists).length, 1000);
+
+            // Hora Pico
+            const maxHour = s25.hours.indexOf(Math.max(...s25.hours));
+            const ampm = maxHour >= 12 ? 'PM' : 'AM';
+            const displayHour = maxHour % 12 || 12;
+            document.getElementById('peak-hour').innerText = `${displayHour} ${ampm}`;
+            
+            let timeLabel = "Madrugador";
+            if (maxHour >= 6 && maxHour < 12) timeLabel = "Mañanero";
+            else if (maxHour >= 12 && maxHour < 18) timeLabel = "De Tarde";
+            else if (maxHour >= 18) timeLabel = "Nocturno";
+            document.getElementById('peak-hour-label').innerText = `Tu vibe es: ${timeLabel}`;
+
+            // --- NUEVOS HÁBITOS ---
+            const totalItems = s25.totalItems || 1; // Evitar division por 0
+
+            // Shuffle Rate
+            const shufflePct = Math.round((s25.shuffleCount / totalItems) * 100);
+            document.getElementById('shuffle-rate').innerText = `${shufflePct}%`;
+            document.getElementById('shuffle-bar').style.width = `${shufflePct}%`;
+
+            // Completion Rate (Compromiso)
+            const completePct = Math.round((s25.completedCount / totalItems) * 100);
+            document.getElementById('completion-rate').innerText = `${completePct}%`;
+            document.getElementById('completion-bar').style.width = `${completePct}%`;
+
+            // Offline Rate
+            const offlinePct = Math.round((s25.offlineCount / totalItems) * 100);
+            document.getElementById('offline-rate').innerText = `${offlinePct}%`;
+
+            // Weekend Vibe (Comparación de minutos)
+            const totalWeekMs = s25.weekdayMs + s25.weekendMs;
+            const weekendShare = totalWeekMs > 0 ? (s25.weekendMs / totalWeekMs) * 100 : 0;
+            const weekLabel = weekendShare > 35 ? "Fiestero (Fin de semana)" : "Trabajador (Lunes-Viernes)";
+            document.getElementById('weekend-vibe').innerText = `${Math.round(weekendShare)}%`;
+            document.getElementById('weekend-label').innerText = `de tu música es en Finde (${weekLabel})`;
+
+
+            // --- CLÁSICOS Y LISTAS ---
+            renderList('top-artists', getTop(s25.artists, 10), (item) => 
+                `<div class="list-content"><span class="list-main">${item[0]}</span></div>
+                 <span class="list-value">${Math.round(item[1]/60000)} min</span>`
+            );
+
+            renderList('top-songs', getSortedObjects(s25.tracks, 10), (item) => 
+                `<div class="list-content">
+                    <span class="list-main">${item.name}</span>
+                    <span class="list-sub">${item.artist}</span>
+                 </div>
+                 <span class="list-value">${item.count} plays</span>`
+            );
+
+            renderList('top-albums', getSortedObjects(s25.albums, 5), (item) => 
+                `<div class="list-content">
+                    <span class="list-main">${item.name}</span>
+                    <span class="list-sub">${item.artist}</span>
+                 </div>`
+            );
+
+            const topPods = getTop(s25.podcasts, 5);
+            if(topPods.length) {
+                renderList('top-podcasts', topPods, (item) => 
+                    `<div class="list-content"><span class="list-main">${item[0]}</span></div>
+                     <span class="list-value">${Math.round(item[1]/60000)} min</span>`
+                );
+            } else {
+                document.getElementById('top-podcasts').innerHTML = "<li style='color:#555'>Sin datos de podcasts</li>";
+            }
+
+            renderList('top-skips', getSortedObjects(s25.skips, 5), (item) => 
+                `<div class="list-content">
+                    <span class="list-main">${item.name}</span>
+                    <span class="list-sub">${item.artist}</span>
+                 </div>
+                 <span class="list-value" style="color:var(--danger); font-weight:bold">${item.count} skips</span>`
+            );
+
+            const ghosted = [];
+            Object.keys(tracks2024).forEach(key => {
+                if(tracks2024[key] > 15) { 
+                    const count25 = s25.tracks[key] ? s25.tracks[key].count : 0;
+                    const drop = tracks2024[key] - count25;
+                    if (drop > 10) { 
+                        const [track, artist] = key.split(' - ');
+                        ghosted.push({ name: track, artist: artist, c24: tracks2024[key], c25: count25, drop: drop });
+                    }
+                }
+            });
+            ghosted.sort((a,b) => b.drop - a.drop);
+            
+            if(ghosted.length > 0) {
+                renderList('ghosted-songs', ghosted.slice(0, 5), (item) => 
+                    `<div class="list-content">
+                        <span class="list-main">${item.name}</span>
+                        <span class="list-sub">${item.artist}</span>
+                     </div>
+                     <span class="list-value">2024: ${item.c24} <br> 2025: ${item.c25}</span>`
+                );
+            } else {
+                document.getElementById('ghosted-songs').innerHTML = "<li style='color:#555'>Sube archivos de 2024 y 2025 para ver esto.</li>";
+            }
+
+            const years = Object.keys(history).sort();
+            const evoContainer = document.getElementById('artist-evolution');
+            evoContainer.innerHTML = '';
+            years.forEach(y => {
+                const topArt = getTop(history[y].artists, 1)[0];
+                if(topArt) {
+                    const mins = Math.floor(topArt[1]/60000);
+                    evoContainer.innerHTML += `
+                        <div class="timeline-item">
+                            <div style="display:flex; align-items:center;">
+                                <span class="year-badge">${y}</span>
+                                <span style="font-weight:600">${topArt[0]}</span>
+                            </div>
+                            <span style="font-size:0.85rem; color:#888">${mins} min</span>
+                        </div>`;
+                }
+            });
+
+            renderList('top-dates', getTop(s25.dates, 5), (item) => {
+                const d = new Date(item[0]);
+                const niceDate = d.toLocaleDateString('es-ES', { day: 'numeric', month: 'short', timeZone: 'UTC' });
+                return `<div class="list-content"><span class="list-main">${niceDate}</span></div>
+                        <span class="list-value">${Math.floor(item[1]/60000)} min</span>`;
+            });
+
+            renderList('country-list', getTop(s25.countries, 5), (item) => 
+                `<div class="list-content"><span class="list-main">${item[0]}</span></div>
+                 <span class="list-value">${item[1]} conex.</span>`
+            );
+        }
+
+        function getTop(obj, n) { return Object.entries(obj).sort((a, b) => b[1] - a[1]).slice(0, n); }
+        function getSortedObjects(obj, n) { return Object.values(obj).sort((a, b) => b.count - a.count).slice(0, n); }
+        function renderList(id, data, htmlGen) { document.getElementById(id).innerHTML = data.map(item => `<li>${htmlGen(item)}</li>`).join(''); }
+        function animateValue(id, start, end, duration) {
+            const obj = document.getElementById(id); let startTimestamp = null;
+            const step = (timestamp) => {
+                if (!startTimestamp) startTimestamp = timestamp;
+                const progress = Math.min((timestamp - startTimestamp) / duration, 1);
+                obj.innerHTML = Math.floor(progress * (end - start) + start).toLocaleString();
+                if (progress < 1) window.requestAnimationFrame(step);
+            };
+            window.requestAnimationFrame(step);
+        }
+    </script>
+</body>
+</html>
